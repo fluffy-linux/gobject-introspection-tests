@@ -8738,25 +8738,27 @@ gi_marshalling_tests_properties_object_set_property (GObject *object,
       self->some_byte_array = g_value_dup_boxed (value);
       break;
     case SOME_HASH_TABLE_PROPERTY:
-      g_clear_pointer (&self->some_hash_table, g_hash_table_unref);
+      {
+        g_clear_pointer (&self->some_hash_table, g_hash_table_unref);
 
-      GHashTable *table = g_value_get_boxed (value);
-      if (table)
-        {
-          self->some_hash_table = g_hash_table_new_full (NULL, NULL, NULL, g_free);
+        GHashTable *table = g_value_get_boxed (value);
+        if (table)
+          {
+            self->some_hash_table = g_hash_table_new_full (NULL, NULL, NULL, g_free);
 
-          GHashTableIter iter;
-          g_hash_table_iter_init (&iter, table);
+            GHashTableIter iter;
+            g_hash_table_iter_init (&iter, table);
 
-          void *k, *v;
-          while (g_hash_table_iter_next (&iter, &k, &v))
-            {
-              char *new_value = g_strdup (v);
-              g_hash_table_insert (self->some_hash_table, k, new_value);
-            }
-        }
+            void *k, *v;
+            while (g_hash_table_iter_next (&iter, &k, &v))
+              {
+                char *new_value = g_strdup (v);
+                g_hash_table_insert (self->some_hash_table, k, new_value);
+              }
+          }
 
-      break;
+        break;
+      }
     case SOME_DEPRECATED_INT_PROPERTY:
       self->some_deprecated_int = g_value_get_int (value);
       break;
@@ -9156,25 +9158,27 @@ gi_marshalling_tests_properties_accessors_object_set_property (GObject *object,
       self->some_byte_array = g_value_dup_boxed (value);
       break;
     case SOME_HASH_TABLE_PROPERTY:
-      g_clear_pointer (&self->some_hash_table, g_hash_table_unref);
+      {
+        g_clear_pointer (&self->some_hash_table, g_hash_table_unref);
 
-      GHashTable *table = g_value_get_boxed (value);
-      if (table)
-        {
-          self->some_hash_table = g_hash_table_new_full (NULL, NULL, NULL, g_free);
+        GHashTable *table = g_value_get_boxed (value);
+        if (table)
+          {
+            self->some_hash_table = g_hash_table_new_full (NULL, NULL, NULL, g_free);
 
-          GHashTableIter iter;
-          g_hash_table_iter_init (&iter, table);
+            GHashTableIter iter;
+            g_hash_table_iter_init (&iter, table);
 
-          void *k, *v;
-          while (g_hash_table_iter_next (&iter, &k, &v))
-            {
-              char *new_value = g_strdup (v);
-              g_hash_table_insert (self->some_hash_table, k, new_value);
-            }
-        }
+            void *k, *v;
+            while (g_hash_table_iter_next (&iter, &k, &v))
+              {
+                char *new_value = g_strdup (v);
+                g_hash_table_insert (self->some_hash_table, k, new_value);
+              }
+          }
 
-      break;
+        break;
+      }
     case SOME_DEPRECATED_INT_PROPERTY:
       self->some_deprecated_int = g_value_get_int (value);
       break;
